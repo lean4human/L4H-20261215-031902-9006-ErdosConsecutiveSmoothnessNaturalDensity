@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "86e269646fd208a52de374f9e64f091e914d624102757ba1adc23354a8b07ca0",
-      "source": {
-        "revision": "cbb6580555cc8e193e91362f71b17c9815fbf8c3",
-        "path": "README.md",
-        "sha256": "d7b4941f7d1093ea802ac11f3667a2f0734099371d0b7215a591bc58b220c2af",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "p. 25, the question of existence of the density in equation (1).",
-        "prior_credit": "Dickman, Ramaswami and de Bruijn established marginal results. Teräväinen proved the logarithmic joint law. Wang obtained a conditional ordinary joint law. OpenAI proved the ordinary weak-threshold joint law. Continuity transfers it to the strict inequalities in Erdős’s equation."
-      },
       "reading": {
         "en": {
           "statement": "For an integer $m\\ge2$, let $P(m)$ be its largest prime factor. For every pair of positive real numbers $\\alpha,\\beta$, does the natural density of integers $n\\ge2$ satisfying $P(n)<n^\\alpha$ and $P(n+1)<n^\\beta$ exist? In other words, does the following limit exist as $X$ tends to infinity through real values?\n\n$$\\lim_{X\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{N}:2\\le n\\le X,\\ P(n)<n^\\alpha,\\ P(n+1)<n^\\beta\\}}{X}$$",
@@ -35,7 +23,43 @@
           "title": "满足两个光滑性上界的相邻整数的自然密度",
           "value": "形式化埃尔德什关于每对移动光滑阈值是否具有联合自然密度的提问。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两个不等式的等号一律排除。n=2 保留。指数 0 由正性条件排除，指数 1 及以上仍在范围内。实数截点趋于正无穷，不受有限小截点的计数约定影响。",
+        "correspondence": {
+          "conclusion": "任取上述指数后，存在一个可依赖这对指数的实数 d，使计数除以 X 在实数 X→+∞ 时趋于 d。",
+          "correspondence": "冻结稿双语逐式对应式（1）与 Lean 第 6–19 行。排除 n=1 只涉及有限项，沿实数截点的密度与沿整数截点的自然密度相同。",
+          "definitions": "P 为最大素因子。Target.lean 第 13–15 行使用 Nat.maxPrimeFac 并转成实数，第 6–11 行定义 2≤n≤⌊X⌋ 的普通计数和实数截点极限。",
+          "hypotheses": "每个固定的 α、β 都是严格为正的实数。n 从 2 开始，两个幂的底数均为 n。冻结命题保留 α 或 β 等于或超过 1 的情形。",
+          "reviewer": "site-review-9mzBlMnfvL0iHE6-CurIJrJBAazuMhi_dGQJF5I8o20",
+          "scope": "候选题名确定式（1）的自然密度存在性子问。原页另有带 (n+1)^β 的独立性叙述和式（1）的全称无穷性问句。",
+          "source_statement": "Er76d 印本第 25 页从 “I can not even prove that the density” 到式（1）后的 “exists”。式（1）同时规定 P(n)<n^α 与 P(n+1)<n^β。"
+        },
+        "dependencies": "冻结目标直接导入 Mathlib，使用自然数最大素因子、区间有限集、实数幂与 Filter.Tendsto。固定上游 Lean 声明提供弱阈值内部指数的联合律。",
+        "domains": "n 属于自然数且 n≥2。指数和计数截点为实数。实数强制转换出现在两个最大素因子与两个幂底数上，密度见证 d 也是实数。",
+        "evidence": {
+          "audit_sha256": "81e5080de8b5fafb5e3467ac51692f9f22935e9ed4b2eea80be4212bd231ce6e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae4608b8bdd57579190eac5eb0931f6b452c84278f225e71367ead88868548ea"
+        },
+        "nonvacuity": "任意正实数对都必须有各自的极限，例如 α=β=1/2 或 α=1、β=2。密度零属于存在性声明允许的值，无穷性需要另外的证据。",
+        "preparer": "site-publication-cbb6580555cc8e193e91362f71b17c9815fbf8c3",
+        "reviewer": "site-review-9mzBlMnfvL0iHE6-CurIJrJBAazuMhi_dGQJF5I8o20",
+        "source_sha256": "d7b4941f7d1093ea802ac11f3667a2f0734099371d0b7215a591bc58b220c2af",
+        "target_digest": "86e269646fd208a52de374f9e64f091e914d624102757ba1adc23354a8b07ca0"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "p. 25, the question of existence of the density in equation (1).",
+        "path": "README.md",
+        "prior_credit": "Dickman, Ramaswami and de Bruijn established marginal results. Teräväinen proved the logarithmic joint law. Wang obtained a conditional ordinary joint law. OpenAI proved the ordinary weak-threshold joint law. Continuity transfers it to the strict inequalities in Erdős’s equation.",
+        "revision": "cbb6580555cc8e193e91362f71b17c9815fbf8c3",
+        "sha256": "d7b4941f7d1093ea802ac11f3667a2f0734099371d0b7215a591bc58b220c2af"
+      },
+      "state": "ready",
+      "target_digest": "86e269646fd208a52de374f9e64f091e914d624102757ba1adc23354a8b07ca0"
     }
   }
 }
