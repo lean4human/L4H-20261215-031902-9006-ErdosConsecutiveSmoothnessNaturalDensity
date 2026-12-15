@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-031902-9006-ErdosConsecutiveSmoothnessNaturalDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "86e269646fd208a52de374f9e64f091e914d624102757ba1adc23354a8b07ca0",
+      "source": {
+        "revision": "248949dbefdce47375f9ad2b259246f7522c8c24",
+        "path": "README.md",
+        "sha256": "4cc561c216e256464e5cd5176733e5067a7276d211f9f7f7faa83276d7339a47",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "p. 25, the question of existence of the density in equation (1).",
+        "prior_credit": "Dickman, Ramaswami and de Bruijn established marginal results. Teräväinen proved the logarithmic joint law. Wang obtained a conditional ordinary joint law. OpenAI proved the ordinary weak-threshold joint law. Continuity transfers it to the strict inequalities in Erdős’s equation."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an integer $m\\ge2$, let $P(m)$ be its largest prime factor. For every pair of positive real numbers $\\alpha,\\beta$, does the natural density of integers $n\\ge2$ satisfying $P(n)<n^\\alpha$ and $P(n+1)<n^\\beta$ exist? In other words, does the following limit exist as $X$ tends to infinity through real values?\n\n$$\\lim_{X\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{N}:2\\le n\\le X,\\ P(n)<n^\\alpha,\\ P(n+1)<n^\\beta\\}}{X}$$",
+          "title": "Natural density of consecutive integers satisfying two smoothness bounds",
+          "value": "Formalize Erdős’s question of whether each pair of moving smoothness bounds has a joint natural density."
+        },
+        "zh": {
+          "statement": "对整数 $m\\ge2$，记 $P(m)$ 为它的最大素因子。任取正实数 $\\alpha,\\beta$，同时满足 $P(n)<n^\\alpha$ 和 $P(n+1)<n^\\beta$ 的整数 $n\\ge2$ 是否有自然密度？也就是说，当实数 $X$ 趋于无穷时，下列极限是否存在？\n\n$$\\lim_{X\\to\\infty}\\frac{\\#\\{n\\in\\mathbb{N}:2\\le n\\le X,\\ P(n)<n^\\alpha,\\ P(n+1)<n^\\beta\\}}{X}$$",
+          "title": "满足两个光滑性上界的相邻整数的自然密度",
+          "value": "形式化埃尔德什关于每对移动光滑阈值是否具有联合自然密度的提问。"
+        }
+      }
+    }
+  }
 }
