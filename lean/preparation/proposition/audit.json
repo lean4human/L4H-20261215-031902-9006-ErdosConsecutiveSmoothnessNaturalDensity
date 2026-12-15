@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "α=0 或 β=0 排除。α=1、β=1 以及任一指数大于一属于要审查的定义域。",
+      "clause": "positive-exponents",
+      "conclusion": "只要 α>0 且 β>0 就须提供对应的自然密度，不要求所有指数共用同一个 d。",
+      "definitions": "冻结稿第 15、39 行把两个指数都定义为正实数。Lean 第 18 行用 ℝ 和两个严格正性前提表达。",
+      "dependencies": "正实数幂由 Mathlib 的实数幂给出，冻结命题的指数范围没有依赖后来的联合定律。",
+      "hypotheses": "指数独立选取并固定于取极限之前，可小于、等于或大于一。题面没有指数上界。",
+      "nonvacuity": "α=1/2、β=3/4 是有效例子，α=1、β=2 也是有效例子，正性前提有大量取值。",
+      "quantifiers": "α、β 分别对全体实数取全称量词，两个正性前提之后才要求各对指数有一个实数极限。",
+      "scope_and_credit": "Er76d 第 25 页用 d(α,β) 表达参数依赖，紧接式（1）的无穷性问句明示 α>0、β>0。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=1 时素数 n 给出等号并被排除。n=1 不在统计窗口内，最大素因子只在预期范围使用。",
+      "clause": "first-bound",
+      "conclusion": "保留 P(n)<n^α 与第二项的合取，Lean 第 14 行以严格小于号给出第一项。",
+      "definitions": "Er76d 定义 P 为最大素因子。Lean 使用 n.maxPrimeFac 并转成实数再比较。",
+      "dependencies": "此处依赖 Mathlib 的 Nat.maxPrimeFac、自然数转实数和正底数的实数幂。",
+      "hypotheses": "第一项在 n≥2 上比较 P(n) 和 n^α，范围由计数定义提供，α 的正性来自外层。",
+      "nonvacuity": "例如 n=4、α=1 时第一项成立，n=5、α=1 时由于等号而不成立。",
+      "quantifiers": "对每个指数对，计数区间中的每个自然数 n 都按第一个严格条件筛选。",
+      "scope_and_credit": "第一项定位在 Er76d 第 25 页式（1）、冻结稿第 5、33 行及冻结 Lean 第 14 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "例如 n=3、β=1 时 2<3，n=4、β=1 时 5<4 为假，两个取值均按严格比较执行。",
+      "clause": "second-bound",
+      "conclusion": "第二个条件精确为 P(n+1)<n^β，并与第一个条件在同一计数事件内成立。",
+      "definitions": "P 的自变量变为 n+1。幂表达式的底数仍是 n，Lean 第 15 行把两个对象分别写出。",
+      "dependencies": "Lean 将 (n+1).maxPrimeFac 提升为实数。用 n+1 为另一个幂底数时需要单独的渐近夹逼。",
+      "hypotheses": "计数从 n≥2 开始，故 n+1≥3，第二项的正实指数为 β 且两个幂的底数相同。",
+      "nonvacuity": "同一 β=1 下有通过和不通过的 n。原刊这一写法能独立筛选第二个最大素因子。",
+      "quantifiers": "对同一个 n 和任意固定的正实 β，联合事件还需要满足第二项筛选。",
+      "scope_and_credit": "Er76d 第 25 页式（1）与冻结稿第 5、33 行均以 n 为幂底数。Bloom #928 题面采用 (n+1)^β。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 X 是整数时允许计入该端点，非整数截点计到其自然数下取整。有限前缀对极限无贡献。",
+      "clause": "ordinary-counting",
+      "conclusion": "归一化统计是未加权的计数除以 X，按照双语独立公式给定的分母和端点取值。",
+      "definitions": "Lean 用 Finset.Icc 2 (Nat.floor X) 做闭区间筛选，取基数、转实数并除以 X。",
+      "dependencies": "冻结定义依赖 Finset.Icc、filter、card、Nat.floor 与实数除法。没有对数权重。",
+      "hypotheses": "截点沿实数趋于正无穷。对所有足够大的 X，n≤X 等价于 n≤⌊X⌋，并且 X 为正数。",
+      "nonvacuity": "例如 X=5.4 时可能被计入的整数是 2、3、4、5，每个符合事件的整数计一次。",
+      "quantifiers": "先固定 α、β，再对每个实数截点 X 统计从 2 到 X 且满足两个条件的自然数。",
+      "scope_and_credit": "冻结稿第 7、35 行及 Lean 第 6–8 行对应 Er76d 第 25 页所问的自然密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实数截点和整数截点由于 ⌊X⌋/X→1 给出同一自然密度。允许密度见证为零。",
+      "clause": "limit-existence",
+      "conclusion": "完整结论是自然密度的存在性。取极限等于某个具体乘积或具严格正密度是可推出的更强陈述。",
+      "definitions": "Lean 第 10–11 行用 Tendsto 和实数邻域滤子定义自然密度，第 17–19 行只要求存在见证。",
+      "dependencies": "冻结目标依赖 Filter.atTop 与实数拓扑，书面解答另用迪克曼分布连续性处理严格界与端点。",
+      "hypotheses": "同一实数 d 要适用于任意充分大的实数截点。它可以依赖指数，不可依赖截点。",
+      "nonvacuity": "存在性可由证明 Tendsto 回答，否定时则需给出一对正实指数，使所有 d 均不能给出此极限。",
+      "quantifiers": "量词次序为任取 α、β>0，存在 d∈ℝ，使实数 X→+∞ 的整个计数商序列趋于 d。",
+      "scope_and_credit": "Er76d 第 25 页给出本子问。固定预印本第 2 页定理 1.1 与第 79–80 页第 11.3 节提供后来的肯定解答。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae4608b8bdd57579190eac5eb0931f6b452c84278f225e71367ead88868548ea",
+  "repository": "lean4human/L4H-20261215-031902-9006-ErdosConsecutiveSmoothnessNaturalDensity",
+  "reviewer_operation": "site-review-9mzBlMnfvL0iHE6-CurIJrJBAazuMhi_dGQJF5I8o20",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊第 25 页的密度问句明确回指式（1）。冻结稿第 5–7、33–35 行保留最大素因子、两个以 n 为底的严格比较和普通计数极限。冻结目标正好要求每对正实指数各有实数密度见证。证明该命题回答全部密度存在性，否证该命题给出至少一对不存在自然密度的正实指数。原刊另问无穷性并讨论独立性，候选题名确立本次的存在性范围。",
+  "source_digest": "d7b4941f7d1093ea802ac11f3667a2f0734099371d0b7215a591bc58b220c2af",
+  "target_id": "proposition"
+}
